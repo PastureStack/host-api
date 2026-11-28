@@ -133,13 +133,13 @@ jobs:
           docker pull "$COSIGN_IMAGE"
           docker pull "$TRIVY_IMAGE"
           docker image inspect "$TRIVY_IMAGE" --format '{{range .RepoDigests}}{{println .}}{{end}}' |
-            grep -Fq 'ghcr.io/aquasecurity/trivy@sha256:7cced7cae583819fc7806d4cbc0dbbc7cad18b99f7d3e235192e6da8c091045c'
+            grep -Fq 'ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb'
           docker run --rm "$COSIGN_IMAGE" verify \
             --certificate-identity-regexp 'https://github\.com/aquasecurity/trivy/\.github/workflows/.+' \
             --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
             --output json "$TRIVY_IMAGE" > evidence/trivy-cosign-verification.json
           jq -e 'length > 0' evidence/trivy-cosign-verification.json >/dev/null
-          test "$(docker run --rm "$TRIVY_IMAGE" --version)" = 'Version: 0.73.0'
+          test "$(docker run --rm "$TRIVY_IMAGE" --version)" = 'Version: 0.76.2'
 
           source_snapshot=$(mktemp -d "${RUNNER_TEMP}/host-api-source.XXXXXX")
           git archive HEAD | tar -x -C "$source_snapshot"
