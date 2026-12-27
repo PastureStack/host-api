@@ -69,7 +69,7 @@ jobs:
             "$DAPPER_IMAGE" bash -lc \
             'go version -m /go/src/github.com/PastureStack/host-api/bin/host-api' \
             > evidence/host-api-go-version.txt
-          test "$(awk 'NR == 1 {print $2}' evidence/host-api-go-version.txt)" = go1.27.4
+          test "$(awk 'NR == 1 {print $2}' evidence/host-api-go-version.txt)" = go1.27.5
           grep -F 'CGO_ENABLED=0' evidence/host-api-go-version.txt
           grep -F "vcs.revision=$GITHUB_SHA" evidence/host-api-go-version.txt
           grep -F 'vcs.modified=false' evidence/host-api-go-version.txt
