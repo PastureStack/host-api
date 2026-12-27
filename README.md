@@ -6,7 +6,7 @@ PastureStack is an independent community effort to preserve, audit, and moderniz
 
 ## Capabilities
 
-This source builds [Host API `0.38.12`](https://github.com/PastureStack/host-api/releases/tag/v0.38.12) with Go 1.27.4 and OpenTelemetry Go 1.47.0 for [CVE-2026-128085](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69). The release gate checks source, reproducibility, vulnerabilities, and the packaged binary before publication. Target-bound API Key tickets require matching Engine introspection at handshake and during logs, exec, and statistics streams. Revocation or expiry closes the stream; it does not stop its container or kill an already started exec process. Legacy and full-without-expiry tokens retain their authentication contract.
+This source builds Host API `0.38.13` with Go 1.27.5 and OpenTelemetry Go 1.47.0 for [CVE-2026-128085](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69). The release gate checks source, reproducibility, vulnerabilities, and the packaged binary before publication. Target-bound API Key tickets require matching Engine introspection at handshake and during logs, exec, and statistics streams. Revocation or expiry closes the stream; it does not stop its container or kill an already started exec process. Legacy and full-without-expiry tokens retain their authentication contract.
 
 Bounded Docker log streams drain the final frame before closing at EOF, while
 cancellation still unblocks the scanner. Existing stream authorization and size
@@ -32,6 +32,8 @@ On Linux, directory creation walks verified, non-symlink directory descriptors b
 ## Build and test
 
 From a Docker-capable Linux host:
+
+Use `host-api-0.38.13.tar.gz` with Node Agent 0.13.41. Verify the matching release assets before updating a host.
 
 ```sh
 make test

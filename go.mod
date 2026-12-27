@@ -2,7 +2,7 @@ module github.com/PastureStack/host-api
 
 go 1.26.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/PastureStack/websocket-proxy v0.23.13-0.20260809214500-903576e1d20a
@@ -63,6 +63,6 @@ require (
 	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
 	go.opentelemetry.io/otel/sdk/metric v1.47.0 // indirect
 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	pgregory.net/rapid v1.3.0 // indirect
 )
